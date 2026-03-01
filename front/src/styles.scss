@@ -1,0 +1,199 @@
+* {
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #1a1d23;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+// ── Cards ──────────────────────────────────────────
+.card {
+  background-color: #252932;
+  border: 1px solid #353a45 !important;
+  border-radius: 0.75rem !important;
+  color: #e2e8f0;
+}
+
+.card-header {
+  background-color: #2d3241 !important;
+  border-bottom: 1px solid #353a45 !important;
+  color: #e2e8f0 !important;
+  border-radius: 0.75rem 0.75rem 0 0 !important;
+  padding: 1rem 1.25rem;
+}
+
+// ── Formularios ────────────────────────────────────
+.form-control,
+.form-select {
+  background-color: #1e2230;
+  border: 1px solid #3f4657;
+  color: #e2e8f0;
+  border-radius: 0.5rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &:focus {
+    background-color: #1e2230;
+    border-color: #6c8aff;
+    color: #e2e8f0;
+    box-shadow: 0 0 0 3px rgba(108, 138, 255, 0.2);
+  }
+
+  &::placeholder {
+    color: #6b7280;
+  }
+}
+
+.form-label {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+
+// ── Tabla ──────────────────────────────────────────
+.table {
+  color: #e2e8f0;
+  margin-bottom: 0;
+  border-color: #353a45;
+
+  thead tr th {
+    background-color: #2d3241;
+    color: #94a3b8;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-color: #353a45;
+    padding: 0.85rem 1rem;
+  }
+
+  tbody tr {
+    transition: background-color 0.15s;
+
+    &:hover {
+      background-color: #2d3241;
+    }
+
+    td {
+      border-color: #353a45;
+      padding: 0.75rem 1rem;
+      vertical-align: middle;
+      font-size: 0.9rem;
+    }
+  }
+
+  &.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: #688dbd;
+  }
+
+  &.table-bordered {
+    border-color: #535e75;
+  }
+}
+
+.table-wrapper {
+  padding: 0.25rem;
+}
+
+// ── Botones ────────────────────────────────────────
+.btn-primary {
+  background-color: #6c8aff;
+  border-color: #6c8aff;
+  color: #fff;
+  font-weight: 500;
+  border-radius: 0.5rem;
+
+  &:hover {
+    background-color: #5a78f0;
+    border-color: #5a78f0;
+  }
+}
+
+.btn-outline-secondary {
+  border-color: #3f4657;
+  color: #94a3b8;
+  border-radius: 0.5rem;
+
+  &:hover {
+    background-color: #353a45;
+    color: #e2e8f0;
+    border-color: #4a5568;
+  }
+}
+
+.btn-warning {
+  background-color: #f59e0b;
+  border-color: #f59e0b;
+  color: #1a1d23;
+  font-weight: 500;
+  border-radius: 0.5rem;
+
+  &:hover {
+    background-color: #d97706;
+    border-color: #d97706;
+  }
+}
+
+.btn-danger {
+  background-color: #ef4444;
+  border-color: #ef4444;
+  font-weight: 500;
+  border-radius: 0.5rem;
+
+  &:hover {
+    background-color: #dc2626;
+    border-color: #dc2626;
+  }
+}
+
+// ── Modal ──────────────────────────────────────────
+.modal-backdrop-custom {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 1040;
+  backdrop-filter: blur(2px);
+}
+
+.modal-custom {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(900px, 95vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #252932;
+  border: 1px solid #353a45;
+  border-radius: 0.75rem;
+  z-index: 1050;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+}
+
+// ── Feedback de validación ─────────────────────────
+.invalid-feedback {
+  font-size: 0.8rem;
+  color: #f87171;
+}
+
+// ── Scrollbar ──────────────────────────────────────
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1d23;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3f4657;
+  border-radius: 3px;
+
+  &:hover {
+    background: #6c8aff;
+  }
+}

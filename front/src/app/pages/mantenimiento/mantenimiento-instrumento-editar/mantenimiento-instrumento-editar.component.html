@@ -1,0 +1,59 @@
+<div class="card border-0">
+  <div class="card-header bg-white">
+    <h3 class="h5 mb-0">{{ modo() === 'editar' ? 'Editar instrumento' : 'Agregar instrumento' }}</h3>
+  </div>
+
+  <div class="card-body">
+    <form [formGroup]="form" class="row g-3" (ngSubmit)="onGuardar()">
+
+      <div class="col-12 col-md-6">
+        <label for="idTipo" class="form-label">Tipo de instrumento</label>
+        <select id="idTipo" class="form-select" formControlName="idTipo">
+          <option value="0" disabled>-- Seleccione --</option>
+          @for (tipo of tiposInstrumento(); track tipo.id) {
+            <option [value]="tipo.id">{{ tipo.descripcion }}</option>
+          }
+        </select>
+        @if (form.controls.idTipo.touched && form.controls.idTipo.invalid) {
+          <div class="invalid-feedback d-block">El tipo es obligatorio.</div>
+        }
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="nombre" class="form-label">Nombre</label>
+        <input id="nombre" type="text" class="form-control" formControlName="nombre" />
+        @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+          <div class="invalid-feedback d-block">El nombre es obligatorio.</div>
+        }
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="modelo" class="form-label">Modelo</label>
+        <input id="modelo" type="text" class="form-control" formControlName="modelo" />
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="material" class="form-label">Material</label>
+        <input id="material" type="text" class="form-control" formControlName="material" />
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="marca" class="form-label">Marca</label>
+        <input id="marca" type="text" class="form-control" formControlName="marca" />
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="precio" class="form-label">Precio</label>
+        <input id="precio" type="number" step="0.01" class="form-control" formControlName="precio" />
+      </div>
+
+      <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+        <button type="button" class="btn btn-outline-secondary" (click)="onCancelar()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="cargando">
+          {{ cargando ? 'Guardando...' : 'Guardar' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

@@ -1,0 +1,5 @@
+/* el card-header ya viene estilado desde styles.scss */
+h3 {
+  color: #e2e8f0;
+  font-weight: 600;
+}
